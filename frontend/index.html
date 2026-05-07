@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFood Delivery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SmartFood</div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for restaurants or food...">
+                <button onclick="search()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#recommendations">Recommendations</a>
+                <a href="#planner">Food Planner</a>
+                <a href="#cart"><i class="fas fa-shopping-cart"></i> Cart</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1>Delicious Food Delivered to Your Door</h1>
+            <p>Smart recommendations based on your mood and health goals.</p>
+        </section>
+
+        <section id="smart-recommendations">
+            <h2>Smart Meal Recommendations</h2>
+            <div class="recommendation-filters">
+                <select id="moodFilter">
+                    <option value="">Select Mood</option>
+                    <option value="happy">Happy</option>
+                    <option value="stressed">Stressed</option>
+                    <option value="energetic">Energetic</option>
+                    <option value="relaxed">Relaxed</option>
+                    <option value="comfort">Need Comfort</option>
+                </select>
+                <input type="number" id="calorieLimit" placeholder="Max Calories">
+                <input type="number" id="proteinMin" placeholder="Min Protein (g)">
+                <button onclick="getRecommendations()">Get Recommendations</button>
+            </div>
+            <div id="recommendationResults" class="food-grid"></div>
+        </section>
+
+        <section id="restaurants">
+            <h2>Featured Restaurants</h2>
+            <div id="restaurantList" class="restaurant-grid"></div>
+        </section>
+
+        <section id="planner">
+            <h2>Smart Food Planner</h2>
+            <div class="planner-container">
+                <div class="planner-input">
+                    <h3>Plan Your Day</h3>
+                    <label for="planDate">Date:</label>
+                    <input type="date" id="planDate">
+                    <div id="mealSelection">
+                        <div class="meal-row">
+                            <span>Breakfast:</span>
+                            <select id="breakfastSelect"></select>
+                        </div>
+                        <div class="meal-row">
+                            <span>Lunch:</span>
+                            <select id="lunchSelect"></select>
+                        </div>
+                        <div class="meal-row">
+                            <span>Dinner:</span>
+                            <select id="dinnerSelect"></select>
+                        </div>
+                    </div>
+                    <button onclick="savePlan()">Save Plan</button>
+                </div>
+                <div id="savedPlans" class="plans-list">
+                    <h3>My Saved Plans</h3>
+                    <div id="plansContainer"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SmartFood Delivery Application</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
